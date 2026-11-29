@@ -52,7 +52,13 @@ function saveAnswersToSession() {
 function getAnswers() {
     const answers = {};
     document.querySelectorAll("[question-answer]").forEach(e => {
-        answers[e.id] = (e.type === "checkbox") ? e.checked : e.value;
+        if (e.type === "radio") {
+            if (e.checked) answers[e.name] = e.value;   // only the selected one, keyed by group name
+        } else if (e.type === "checkbox") {
+            answers[e.id] = e.checked;
+        } else {
+            answers[e.id] = e.value;
+        }
     });
     return answers;
 }

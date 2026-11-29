@@ -12,7 +12,7 @@
  */
 class Popup {
     static zCounter = 1000;
-    constructor({ title = "Notice", message = "", buttons = []}) {
+    constructor({ title = "Notice", message = "", buttons = [], x = null, y = null }) {
         this.popup = document.createElement("dialog");
         this.popup.className = "popup";
         
@@ -62,6 +62,19 @@ class Popup {
         //append all to popup
         this.popup.append(this.header,this.body,this.footer);
         this.makeDraggable();
+
+        //add css for custom x: and y:
+        const toCss = v => typeof v === "number" ? v + "px" : v;
+
+        if (x !== null) {
+            // cancel the browser's default horizontal centering
+            this.popup.style.margin = "0";
+            this.popup.style.right = "auto";
+            this.popup.style.left = toCss(x);
+        }
+        if (y !== null) {
+            this.popup.style.top = toCss(y);
+        }
     }
 
     /**

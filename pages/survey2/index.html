@@ -5,35 +5,109 @@
 <head>
     <meta charset='utf-8'>
     <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <title>Survey 2</title>
-    <link rel='stylesheet' href='/css/style.css'>
-    <script src="/js/path.js" defer></script>
-    <script src="/js/state.js" defer></script>
-    <script src="/js/main.js" defer></script>
+    <title>Survey 1</title>
+    <link rel='stylesheet' href='../../css/style.css'>
+    <link rel='stylesheet' href='../../css/survey.css'>
+    <link rel='stylesheet' href='../../css/popup.css'>
+    <script src="../../js/path.js" defer></script>
+    <script src="../../js/state.js" defer></script>
+    <script src="../../js/Popup.js" defer></script>
+    <script src="../../js/main.js" defer></script>
 
 
 </head>
 
 <body>
-
-    <div id="q1" class="question">
-        <p>Who are you</p>
-        <input type="text" id="username" name="username" question-answer>
+    <div class="nav-bar">
+        <a href="../../index.html">Home</a> |
+        <a href="#">About</a> |
+        <a href="#">Guestbook</a> |
+        <a href="#">Links</a>
     </div>
 
 
+    <div class="main-container">
+        <div class="left-panel">
+            <div class="watcher-container">
+                <img id="smiley" src="../../images/smiley-happy.gif" alt="smiley">
+            </div>
+        </div>
+
+        <div class="main-content">
+
+            <h1>Welcome To Our Survey</h1>
+            <p>Please answer a few quick questions below. <b>It only takes a minute!</b></p>
+            <hr>
+
+            <form id="surveyForm">
+
+                <div class="question">
+                    <p>What is your name?</p>
+                    <input type="text" id="username" name="username" required question-answer>
+                </div>
+
+                <div class="question">
+                    <p>What is your favorite color</p>
+                    <input type="color" id="color" name="color" question-answer>
+                </div>
+
+                <div class="question">
+                    <p>How old are you?</p>
+                    <input type="text" id="age" name="age" question-answer>
+                </div>
+
+                <button id="submitBtn">Next</button>
+
+            </form>
+        </div>
 
 
-    <button id="submitBtn">Next</button>
+        <div class="right-panel">
+            <img src="../../images/xpmagazine.gif" alt="advert">
+            <img src="../../images/windowsxp.gif" alt="advert">
+            <img src="../../images/powerbook.gif" alt="advert">
+            <img src="../../images/petquarters.gif" alt="advert">
+            <img src="../../images/lcd.gif" alt="advert">
+            <img src="../../images/glitterchu.gif" alt="advert">
+            <img src="../../images/furby.jpg" alt="advert">
+            <img src="../../images/emails.gif" alt="advert">
+            <img src="../../images/sims.gif" alt="advert">
+            <img src="../../images/ebay.gif" alt="advert">
+            <img src="../../images/casino.gif" alt="advert">
+            <img src="../../images/carbonate.gif" alt="advert">
+            <img src="../../images/britney.gif" alt="advert">
+            <img src="../../images/anniversary.gif" alt="advert">
+            <img src="../../images/anime3.gif" alt="advert">
+            <img src="../../images/anime2.gif" alt="advert">
+
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <hr>
+        &copy; 1999 Survey Co. All rights reserved. | <a href="#">Privacy</a> | <a href="#">Webmaster</a>
+    </div>
+
+
 
 
 
 </body>
 
 <script>
-    document.getElementById("submitBtn").addEventListener("click", () => {
+    //submit button, checks of all fields are filled
+    document.getElementById("submitBtn").addEventListener("click", e => {
+        const form = document.getElementById("surveyForm");
+        if (!form.reportValidity()) {
+            finishSurveyPopup.show();
+            setSmileyMood(SmileyMood.CONTENT);
+            return;
+        }
+        e.preventDefault(); //otherwise form thinks its a submit button, which reloads th epage
         saveAnswersToSession();
-        location.href = PATH.survey[3];
+        location.href = PATH.survey[2];
     });
 </script>
 

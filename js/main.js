@@ -24,8 +24,10 @@ const testPopup = new Popup({
     message: "test message",
     buttons: [
         { label: "okay" },
-        { label: "next", onClick: () => location.href = PATH.survey[2] }
-    ]
+        { label: "next", onClick: () => location.href = PATH.survey2 }
+    ],
+    x: "50%",
+    y: 500,
 });
 const adPopup = new Popup({
     title: "Advert",
@@ -33,7 +35,7 @@ const adPopup = new Popup({
     buttons: [
         { label: "close" },
         { label: "Visit", onClick: () => { stayOnTrackPopup.show(); setSmileyMood(SmileyMood.NEUTRAL) } }
-    ]
+    ],
 });
 const stayOnTrackPopup = new Popup({
     title: "Notice",
@@ -59,7 +61,7 @@ setInterval(() => {
 
 }, 1000);
 
-
+console.log("BASE:", BASE);
 
 
 //ADD EVENT LISTENERS

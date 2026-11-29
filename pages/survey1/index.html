@@ -53,7 +53,7 @@
         
                 <div class="question">
                     <p>How old are you?</p>
-                    <input type="text" id="age" name="age" question-answer>
+                    <input type="text" id="age" name="age" required question-answer>
                 </div>
         
                 <button id="submitBtn">Next</button>
@@ -87,7 +87,7 @@
 
     <div class="footer">
         <hr>
-        &copy; 1999 Survey Co. All rights reserved. | <a href="#">Privacy</a> | <a href="#">Webmaster</a>
+        &copy; 1999 Watchful Allicance Co. All rights reserved. | <a href="#">Privacy</a> | <a href="#">Webmaster</a>
     </div>
 
     
@@ -107,7 +107,7 @@
         }
         e.preventDefault(); //otherwise form thinks its a submit button, which reloads th epage
         saveAnswersToSession();
-        location.href = PATH.survey[2];
+        location.href = PATH.survey2;
     });
 </script>
 

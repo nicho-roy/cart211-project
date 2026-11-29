@@ -1,5 +1,3 @@
-//set color of nav bar to selected color
-document.documentElement.style.setProperty("--primaryBlue", state.answers.color);
 //set name title
 document.getElementById("name-title").textContent = `Tell us more ${state.answers.username}!`;
 

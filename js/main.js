@@ -18,6 +18,11 @@ const SmileyMood = Object.freeze({
 });
 let smileyMood = SmileyMood.HAPPY;
 
+//set main color if answered
+if (state.answers.color) {
+    document.documentElement.style.setProperty("--primaryBlue", state.answers.color);
+}
+
 
 //timer loop
 setInterval(() => {

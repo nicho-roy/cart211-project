@@ -23,9 +23,7 @@ let smileyMood = SmileyMood.HAPPY;
 //timer loop
 setInterval(() => {
     secElapsed++;
-    if (secElapsed == 1) {
-        adPopup.show();
-    }
+
 
 }, 1000);
 

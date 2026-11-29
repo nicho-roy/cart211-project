@@ -31,3 +31,11 @@ const finishSurveyPopup = new Popup({
         { label: "okay", onClick: () => setSmileyMood(SmileyMood.HAPPY) },
     ]
 });
+
+//timer loop
+setInterval(() => {
+    if (secElapsed == 10) {
+        adPopup.show();
+    }
+
+}, 1000);

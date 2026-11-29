@@ -1,3 +1,4 @@
+/* CONTAINERS */
 .nav-bar {
     height: 5%;
     background-color: var(--primaryBlue);
@@ -42,7 +43,7 @@
 
 
 
-/* Main Content Text Styling */
+/* MAIN-CONTENT ELEMETNS */
 .main-content button {
     background-color: var(--panelGrey);
     border: 2px outset #ffffff;
@@ -107,4 +108,25 @@
     background-color: #ffff00;
     color: #ff0000;
     font-weight: bold;
+}
+
+
+
+/* QUESTIONS */
+.question {
+    margin-top: 40px;
+}
+
+.likert {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.likert label {
+    display: flex;
+    flex-direction: column;
+    /* number under the radio */
+    align-items: center;
+    cursor: pointer;
 }

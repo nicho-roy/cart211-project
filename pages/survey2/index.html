@@ -1,4 +1,3 @@
-<!-- survey 1 -->
 <!DOCTYPE html>
 <html lang='en'>
 
@@ -13,7 +12,7 @@
     <script src="../../js/state.js" defer></script>
     <script src="../../js/Popup.js" defer></script>
     <script src="../../js/main.js" defer></script>
-    <script src="../../js/survey1.js" defer></script>
+    <script src="../../js/survey2.js" defer></script>
 
 
 </head>
@@ -30,23 +29,35 @@
     <div class="main-container">
         <div class="left-panel">
             <div class="watcher-container">
-                <img id="smiley" src="../../images/smiley-happy.gif" alt="smiley">
+                <img id="smiley" src="../../images/smiley-happy.gif" alt="smiley" title="I'm smiley, your virtual companion :)">
             </div>
         </div>
 
         <div class="main-content">
 
-            <h1>Tell us more *TEMP*!</h1>
+            <h1 id="name-title">Tell us more *TEMP*!</h1>
             <p>We'd really love to hear more from you. <b>It only takes a minute!</b></p>
             <hr>
+            <br>
 
             <form id="surveyForm">
 
-                <div class="question">
-                    <p>What is your name?</p>
-                    <input type="text" id="username" name="username" required question-answer>
-                </div>
+                <h3>Please select how much you agree with the following statments.</h3>
 
+                <div class="question">
+                    <p>You</p>
+                    <div class="likert">
+                        <span>Disagree</span>
+                
+                        <label><input type="radio" name="enjoy" value="1" required question-answer>1</label>
+                        <label><input type="radio" name="enjoy" value="2" question-answer>2</label>
+                        <label><input type="radio" name="enjoy" value="3" question-answer>3</label>
+                        <label><input type="radio" name="enjoy" value="4" question-answer>4</label>
+                        <label><input type="radio" name="enjoy" value="5" question-answer>5</label>
+                
+                        <span>Agree</span>
+                    </div>
+                </div>
                
 
                 <button id="submitBtn">Next</button>

@@ -9,26 +9,29 @@ const testPopup = new Popup({
     x: "50%",
     y: 500,
 });
+//TODON CONTRADICTS WITH BEFACTORS
 const adPopup = new Popup({
     title: "Advert",
     message: { html: `<img src="../../images/virus.gif" alt="advert">` },
     buttons: [
-        { label: "close" },
+        { label: "close", dismiss: true },
         { label: "Visit", onClick: () => { stayOnTrackPopup.show(); setSmileyMood(SmileyMood.NEUTRAL) } }
     ],
 });
 const stayOnTrackPopup = new Popup({
     title: "Notice",
     message: { html: `<p>stay on track</p>` },
+    onClose: () => setSmileyMood(SmileyMood.HAPPY),
     buttons: [
-        { label: "okay", onClick: () => setSmileyMood(SmileyMood.HAPPY) },
+        { label: "okay", dismiss: true },
     ]
 });
 const finishSurveyPopup = new Popup({
     title: "Notice",
     message: { html: `<b>Please answer all quetions before continuing</b>` },
+    onClose: () => setSmileyMood(SmileyMood.HAPPY),
     buttons: [
-        { label: "okay", onClick: () => setSmileyMood(SmileyMood.HAPPY) },
+        { label: "okay", dismiss: true },
     ]
 });
 

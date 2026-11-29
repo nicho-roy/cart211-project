@@ -7,8 +7,9 @@ document.getElementById("name-title").textContent = `Tell us more ${state.answer
 const adPopup = new Popup({
     title: "Advert",
     message: { html: `<img src="../../images/virus.gif" alt="advert">` },
+    onClose: () => { benefactorsPopup.show(); setSmileyMood(SmileyMood.NEUTRAL) },
     buttons: [
-        { label: "close", onClick: () => { benefactorsPopup.show(); setSmileyMood(SmileyMood.NEUTRAL) } },
+        { label: "close", dismiss: true },
         { label: "Visit", onClick: () => { location.href = PATH.home } } //!TODO make path to bebenfactors
     ],
     x: "15%",
@@ -19,18 +20,21 @@ const benefactorsPopup = new Popup({
     title: "Listen user!",
     message: { html: `<p>We would <b>really</b> appreciate if you'd check out our benefactors.</p>
         <p>It's due to them and people like <b>you</b>, dear user, that we can do what we do best!</p>` },
+    onClose: () => { weirdPopup.show(), setSmileyMood(SmileyMood.WEIRD) },
     buttons: [
-        { label: "close", onClick: () => { weirdPopup.show(), setSmileyMood(SmileyMood.WEIRD) } },
+        { label: "close", dismiss: true },
         { label: "Visit", onClick: () => { location.href = PATH.home } } //!TODO make path to bebenfactors
     ],
+    
 });
 
 const weirdPopup = new Popup({
     title: "",
     message: {
         html: `<p>...</p>` },
+    onClose: () => { setSmileyMood(SmileyMood.HAPPY) },
     buttons: [
-        { label: "okay", onClick: () => { setSmileyMood(SmileyMood.HAPPY) } },
+        { label: "okay", dismiss: true},
     ],
 });
 

@@ -12,7 +12,7 @@
  */
 class Popup {
     static zCounter = 1000;
-    constructor({ title = "Notice", message = "", buttons = [], x = null, y = null }) {
+    constructor({ title = "Notice", message = "", buttons = [], onClose = null, x = null, y = null }) {
         this.popup = document.createElement("dialog");
         this.popup.className = "popup";
         
@@ -26,7 +26,12 @@ class Popup {
         const closeBtn = document.createElement("button");
         closeBtn.type = "button";
         closeBtn.textContent = "✖";
-        closeBtn.addEventListener("click", () => this.close());
+        //for dismiss to be used by closed buttons with {dismiss: true}, and for any onClose behaviour defined
+        const dismiss = () => {
+            if (onClose && onClose() === false) return; // onClose can still cancel by returning false
+            this.close();
+        };
+        closeBtn.addEventListener("click", dismiss);
 
         this.header.append(titleElement,closeBtn);
 
@@ -45,14 +50,15 @@ class Popup {
             this.body.textContent = message;
         }
 
-        //Footer
+        //Footer, buttons
         this.footer = document.createElement("div");
         this.footer.className = "popup-footer"
-        for (const {label, onClick} of buttons) {
+        for (const { label, onClick, dismiss: isDismiss } of buttons) {
             const btn = document.createElement("button");
             btn.type = "button";
             btn.textContent = label;
             btn.addEventListener("click", () => {
+                if (isDismiss) return dismiss();
                 if (onClick) onClick();
                 this.close();
             });

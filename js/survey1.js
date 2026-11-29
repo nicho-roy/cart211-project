@@ -28,12 +28,14 @@ const stayOnTrackPopup = new Popup({
 });
 const finishSurveyPopup = new Popup({
     title: "Notice",
-    message: { html: `<b>Please answer all quetions before continuing</b>` },
+    message: {
+        html: `<p>Please answer all quetions before continuing</p>` },
     onClose: () => setSmileyMood(SmileyMood.HAPPY),
     buttons: [
         { label: "okay", dismiss: true },
     ]
 });
+
 
 //timer loop
 setInterval(() => {

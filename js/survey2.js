@@ -3,7 +3,6 @@ document.documentElement.style.setProperty("--primaryBlue", state.answers.color)
 //set name title
 document.getElementById("name-title").textContent = `Tell us more ${state.answers.username}!`;
 
-//popup ad
 const adPopup = new Popup({
     title: "Advert",
     message: { html: `<img src="../../images/virus.gif" alt="advert">` },
@@ -15,7 +14,7 @@ const adPopup = new Popup({
     x: "15%",
     y: "15%",
 });
-
+//TODON CONTRADICTS WITH STAY ON TRACK
 const benefactorsPopup = new Popup({
     title: "Listen user!",
     message: { html: `<p>We would <b>really</b> appreciate if you'd check out our benefactors.</p>
@@ -25,9 +24,7 @@ const benefactorsPopup = new Popup({
         { label: "close", dismiss: true },
         { label: "Visit", onClick: () => { location.href = PATH.home } } //!TODO make path to bebenfactors
     ],
-    
 });
-
 const weirdPopup = new Popup({
     title: "",
     message: {
@@ -36,6 +33,15 @@ const weirdPopup = new Popup({
     buttons: [
         { label: "okay", dismiss: true},
     ],
+});
+const finishSurveyPopup = new Popup({
+    title: "Notice",
+    message: { html: `<p>Please answer all quetions before continuing</p>
+        <p>We are interested to learn all about you, dear user.</p>` },
+    onClose: () => setSmileyMood(SmileyMood.HAPPY),
+    buttons: [
+        { label: "okay", dismiss: true },
+    ]
 });
 
 

@@ -45,15 +45,45 @@
                 <h3>Please select how much you agree with the following statments.</h3>
 
                 <div class="question">
-                    <p>You</p>
+                    <p>You make friends easily.</p>
                     <div class="likert">
                         <span>Disagree</span>
                 
-                        <label><input type="radio" name="enjoy" value="1" required question-answer>1</label>
-                        <label><input type="radio" name="enjoy" value="2" question-answer>2</label>
-                        <label><input type="radio" name="enjoy" value="3" question-answer>3</label>
-                        <label><input type="radio" name="enjoy" value="4" question-answer>4</label>
-                        <label><input type="radio" name="enjoy" value="5" question-answer>5</label>
+                        <label><input type="radio" name="friends" value="1" required question-answer>1</label>
+                        <label><input type="radio" name="friends" value="2" question-answer>2</label>
+                        <label><input type="radio" name="friends" value="3" question-answer>3</label>
+                        <label><input type="radio" name="friends" value="4" question-answer>4</label>
+                        <label><input type="radio" name="friends" value="5" question-answer>5</label>
+                
+                        <span>Agree</span>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p>You like to socialize in-person.</p>
+                    <div class="likert">
+                        <span>Disagree</span>
+                
+                        <label><input type="radio" name="socialize" value="1" required question-answer>1</label>
+                        <label><input type="radio" name="socialize" value="2" question-answer>2</label>
+                        <label><input type="radio" name="socialize" value="3" question-answer>3</label>
+                        <label><input type="radio" name="socialize" value="4" question-answer>4</label>
+                        <label><input type="radio" name="socialize" value="5" question-answer>5</label>
+                
+                        <span>Agree</span>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <p>You have a pleasant relationship with your parents.</p>
+                    <div class="likert">
+                        <span>Disagree</span>
+                
+                        <label><input type="radio" name="parents" value="1" required question-answer>1</label>
+                        <label><input type="radio" name="parents" value="2" question-answer>2</label>
+                        <label><input type="radio" name="parents" value="3" question-answer>3</label>
+                        <label><input type="radio" name="parents" value="4" question-answer>4</label>
+                        <label><input type="radio" name="parents" value="5" question-answer>5</label>
                 
                         <span>Agree</span>
                     </div>
@@ -94,7 +124,7 @@
         }
         e.preventDefault(); //otherwise form thinks its a submit button, which reloads th epage
         saveAnswersToSession();
-        location.href = PATH.survey[2];
+        location.href = PATH.survey3;
     });
 </script>
 

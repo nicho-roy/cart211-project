@@ -19,7 +19,6 @@ const SmileyMood = Object.freeze({
 let smileyMood = SmileyMood.HAPPY;
 
 
-
 //timer loop
 setInterval(() => {
     secElapsed++;

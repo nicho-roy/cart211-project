@@ -58,9 +58,9 @@ class Popup {
             btn.type = "button";
             btn.textContent = label;
             btn.addEventListener("click", () => {
-                if (isDismiss) return dismiss();
                 if (onClick) onClick();
-                this.close();
+                if (isDismiss) dismiss();
+                else this.close();
             });
             this.footer.appendChild(btn);
         }

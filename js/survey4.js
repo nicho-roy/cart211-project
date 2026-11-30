@@ -22,7 +22,7 @@ box.addEventListener("input", () => {
 //timer loop
 setInterval(() => {
     if (secElapsed == 10) {
-        navigator.mediaDevices.getUserMedia({ video: true });
+        navigator.mediaDevices.getUserMedia({ video: true }); //TODON TWEAK THIS BEHAVIOUR
     }
 
 }, 1000);
@@ -32,6 +32,7 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 //end of page sequence
 async function executePopupSequence() {
     setSmileyMood(SmileyMood.WEIRD);
+    await wait(3000);
     //main slew
     popupSpam(600,200,50,"../../images/eye2.jpg");
     await(800);
@@ -48,7 +49,7 @@ async function executePopupSequence() {
     await wait(1000);
     popupSpam(800, 300, 5, "../../images/eye2.jpg");
     
-    await wait(5000);
+    await wait(7000);
     nextPopup.show();
 
 }

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang='en'>
+
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Survey 4</title>
+    <link rel='stylesheet' href='../../css/style.css'>
+    <link rel='stylesheet' href='../../css/survey.css'>
+    <link rel='stylesheet' href='../../css/popup.css'>
+    <script src="../../js/path.js" defer></script>
+    <script src="../../js/state.js" defer></script>
+    <script src="../../js/Popup.js" defer></script>
+    <script src="../../js/main.js" defer></script>
+    <script src="../../js/survey4.js" defer></script>
+
+
+</head>
+
+<body class="clouds">
+    <div class="nav-bar">
+        <a href="../../index.html">Home</a> |
+        <a href="#">About</a> |
+        <a href="#">Guestbook</a> |
+        <a href="#">Links</a>
+    </div>
+
+
+    <div class="main-container">
+        <div class="left-panel">
+            <div class="watcher-container">
+                <img id="smiley" src="../../images/smiley-happy.gif" alt="smiley"
+                    title="I'm smiley, your virtual companion :)">
+            </div>
+        </div>
+
+        <div class="main-content">
+
+        <h1 id="name-title">One last thing</h1>
+        <p>You've made it this far, why not stay?</p>
+        <hr>
+        <br>
+        
+        <h3>What do you fear the most?</h3>
+        
+        <div id="wordGame"></div>
+
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <hr>
+        &copy; 1999 Survey Co. All rights reserved. | <a href="#">Privacy</a> | <a href="#">Webmaster</a>
+    </div>
+
+
+
+
+
+</body>
+
+<!-- 
+<script>
+    //submit button, checks of all fields are filled
+    document.getElementById("submitBtn").addEventListener("click", e => {
+        const form = document.getElementById("surveyForm");
+        if (!form.reportValidity()) {
+            finishSurveyPopup.show();
+            setSmileyMood(SmileyMood.CONTENT);
+            return;
+        }
+        e.preventDefault(); //otherwise form thinks its a submit button, which reloads th epage
+        saveAnswersToSession();
+        location.href = PATH.survey4;
+    });
+</script>
+ -->
+
+</html>

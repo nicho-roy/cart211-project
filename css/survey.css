@@ -30,6 +30,10 @@
     width: 10%;
 }
 
+.left-panel img {
+    width: 100%;
+}
+
 .right-panel {
     background-color: var(--white);
     width: 20%;

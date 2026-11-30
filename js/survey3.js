@@ -24,9 +24,16 @@ function wordPicker(container, words, onFinish) {
     function showWords() {
         container.innerHTML = "";
 
-        // out of words, so we're done
+        //if wordlist is finished, then next button
         if (round >= rounds) {
-            container.textContent = "Done!"; //! next page button
+            const next = document.createElement("button");
+            next.type = "button";
+            next.textContent = "Next";
+            next.addEventListener("click", () => {
+                location.href = PATH.survey4;
+            });
+            container.appendChild(next);
+
             onFinish(scores);
             return;
         }

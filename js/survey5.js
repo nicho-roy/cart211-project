@@ -162,7 +162,7 @@ const endPop = new Popup({
         html: `<p>PLACEHOLDER</p>`
     },
     onClose: () => {
-        location.href = PATH.survey6;
+        location.href = PATH.results;
     },
     buttons: [
         { label: "okay", dismiss: true },
@@ -346,7 +346,7 @@ const harm2 = new Popup({
 
 
 
-currentDialogue = 6
+currentDialogue = 8
 
 
 
@@ -369,3 +369,5 @@ dialogueArr.push(harm1);
 
 //end
 dialogueArr.push(endPop);
+
+//terms and conditions, guestbook and comments, about company

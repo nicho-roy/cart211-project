@@ -1,0 +1,34 @@
+body {
+    background: black;
+    margin: 0;
+    padding: 20px;
+}
+
+#terminal {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 18px;
+    color: #33ff33;
+    max-width: 800px;
+}
+
+#terminal p {
+    margin: 4px 0;
+    white-space: pre-wrap;
+    /* keeps spaces and wraps long lines */
+}
+
+#terminal .red {
+    color: #ff3333;
+}
+
+/* for blinking cursor */
+.typing::after {
+    content: "█";
+    animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}

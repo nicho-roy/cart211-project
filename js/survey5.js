@@ -17,7 +17,7 @@ const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 //timer loop
 setInterval(() => {
     if (secElapsed == 2) {
-        smileySpeak(dialogueArr[currentDialogue]); 
+        smileySpeak(dialogueArr[currentDialogue]);
     }
 
 }, 1000);
@@ -58,7 +58,8 @@ const dismissedPop = new Popup({
 const pop1 = new Popup({
     title: "Smiley",
     message: {
-        html: `<p>I'm smiley, your virtual companion!</p>` },
+        html: `<p>I'm smiley, your virtual companion!</p>`
+    },
     onClose: () => {
         setSmileyMood(SmileyMood.SWAG);
         secElapsed = 0;
@@ -223,6 +224,7 @@ dialogueArr.push(q2);
 
 
 //! CONT TODON DIFFERENT ROUTES FOR GOD QUESTION
+// make use of past answers, perhaps this could act like a results section in a way
 
 
 

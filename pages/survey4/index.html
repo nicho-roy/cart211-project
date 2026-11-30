@@ -41,9 +41,15 @@
         <hr>
         <br>
         
-        <h3>What do you fear the most?</h3>
+        <form id="surveyForm">
+            <div class="question">
+                <h3>Describe a time you felt like you were being watched.</h3>
+                <textarea id="long-ans" name="along-ans" rows="20" required question-answer></textarea>
+            </div>
         
-        <div id="wordGame"></div>
+            <button id="submitBtn">Next</button>
+        </form>
+        
 
 
         </div>
@@ -61,21 +67,22 @@
 
 </body>
 
-<!-- 
+
 <script>
     //submit button, checks of all fields are filled
     document.getElementById("submitBtn").addEventListener("click", e => {
         const form = document.getElementById("surveyForm");
         if (!form.reportValidity()) {
             finishSurveyPopup.show();
-            setSmileyMood(SmileyMood.CONTENT);
+            setSmileyMood(SmileyMood.NEUTRAL);
             return;
         }
         e.preventDefault(); //otherwise form thinks its a submit button, which reloads th epage
         saveAnswersToSession();
-        location.href = PATH.survey4;
+        // location.href = PATH.survey5;
+        executePopupSequence();
     });
 </script>
- -->
+
 
 </html>

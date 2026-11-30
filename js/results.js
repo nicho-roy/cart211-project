@@ -35,6 +35,7 @@ async function showResults() {
     await type("> show user_meta", 60);
     await type("typing speed: " + state.wordsPerMin + " wpm", 15);
     await type("timezone:     " + Intl.DateTimeFormat().resolvedOptions().timeZone, 15);
+    await type("screen dim:   " + screen.width + "x" + screen.height);
     await type("language:     " + navigator.language, 15);
     await type("local time:   " + new Date().toLocaleTimeString(), 15);
     await type("time on site: " + Math.round((Date.now() - state.surveyStart) / 1000) + " seconds", 15);
@@ -75,12 +76,12 @@ const endPop = new Popup({
         <p>We'd like to thank you for your time, valued user!</p>
         `
     },
-    onClose: () => {
+    onClose: async () => {
         location.href = PATH.home;
         setSmileyMood(SmileyMood.WEIRD);
+        await wait(1000);
     },
     buttons: [
         { label: "okay", dismiss: true },
     ],
-    y: "55%",
 });

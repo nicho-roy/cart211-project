@@ -4,7 +4,11 @@ let dialogueArr = [];
 let currentDialogue = 0;
 
 //QUESTION ANSWERS
-let god = "";
+let answers = {
+    god: "",
+    otherHarm: "",
+}
+
 
 
 //wait function
@@ -162,18 +166,22 @@ const q1 = new Popup({
         dismissedPop.show();
     },
     buttons: [
-        { label: "yes", onClick: () => {
-            console.log("yes"); 
-            setSmileyMood(SmileyMood.SWAG);
-            secElapsed = 0;
-            currentDialogue++;
-        }},
-        { label: "no", onClick: () => {
-            console.log("no"); 
-            setSmileyMood(SmileyMood.SWAG);
-            secElapsed = 0;
-            currentDialogue++;
-        }},
+        {
+            label: "yes", onClick: () => {
+                setSmileyMood(SmileyMood.SWAG);
+                secElapsed = 0;
+                currentDialogue++;
+                answers.god = "yes";
+            }
+        },
+        {
+            label: "no", onClick: () => {
+                setSmileyMood(SmileyMood.SWAG);
+                secElapsed = 0;
+                currentDialogue++;
+                answers.god = "no";
+            }
+        },
     ],
     y: "55%",
 });
@@ -182,7 +190,7 @@ dialogueArr.push(q1);
 const q2 = new Popup({
     title: "Smiley",
     message: {
-        html: `<p>Do you believe in god</p>`
+        html: `<p>Have you ever inflicted serious harm onto someone?</p>`
     },
     onClose: () => {
         setSmileyMood(SmileyMood.WEIRD);
@@ -191,18 +199,18 @@ const q2 = new Popup({
     buttons: [
         {
             label: "yes", onClick: () => {
-                console.log("yes");
                 setSmileyMood(SmileyMood.SWAG);
                 secElapsed = 0;
                 currentDialogue++;
+                answers.otherHarm = "yes";
             }
         },
         {
             label: "no", onClick: () => {
-                console.log("no");
                 setSmileyMood(SmileyMood.SWAG);
                 secElapsed = 0;
                 currentDialogue++;
+                answers.otherHarm = "no";
             }
         },
     ],
@@ -214,7 +222,7 @@ dialogueArr.push(q2);
 
 
 
-
+//! CONT TODON DIFFERENT ROUTES FOR GOD QUESTION
 
 
 

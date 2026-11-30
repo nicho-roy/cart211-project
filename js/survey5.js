@@ -31,6 +31,10 @@ async function smileySpeak(popup) {
     if (smileyMood == SmileyMood.SWAG2) setSmileyMood(SmileyMood.SWAG_SPEAK);
 }
 
+//for queueing a next dialogue option
+function queueNext(...popups) {
+    dialogueArr.splice(currentDialogue + 1, 0, ...popups);
+}
 
 
 
@@ -52,9 +56,7 @@ const dismissedPop = new Popup({
 
 
 
-
-
-//DIALOGUE POPUPS
+//GENERAL DIALGUE
 const pop1 = new Popup({
     title: "Smiley",
     message: {
@@ -70,7 +72,7 @@ const pop1 = new Popup({
     ],
     y: "55%",
 });
-dialogueArr.push(pop1);
+
 
 const pop2 = new Popup({
     title: "Smiley",
@@ -87,7 +89,6 @@ const pop2 = new Popup({
     ],
     y: "55%",
 });
-dialogueArr.push(pop2);
 
 const pop3 = new Popup({
     title: "Smiley",
@@ -104,7 +105,7 @@ const pop3 = new Popup({
     ],
     y: "55%",
 });
-dialogueArr.push(pop3);
+
 
 const pop4 = new Popup({
     title: "Smiley",
@@ -121,7 +122,7 @@ const pop4 = new Popup({
     ],
     y: "55%",
 });
-dialogueArr.push(pop4);
+
 
 const pop5 = new Popup({
     title: "Smiley",
@@ -138,7 +139,6 @@ const pop5 = new Popup({
     ],
     y: "55%",
 });
-dialogueArr.push(pop5);
 
 const pop6 = new Popup({
     title: "Smiley",
@@ -155,12 +155,29 @@ const pop6 = new Popup({
     ],
     y: "55%",
 });
-dialogueArr.push(pop6);
 
-const q1 = new Popup({
+const endPop = new Popup({
     title: "Smiley",
     message: {
-        html: `<p>Do you believe in god</p>`
+        html: `<p>PLACEHOLDER</p>`
+    },
+    onClose: () => {
+        location.href = PATH.survey6;
+    },
+    buttons: [
+        { label: "okay", dismiss: true },
+    ],
+    y: "55%",
+});
+
+
+
+
+//QUESTIONS
+const god1 = new Popup({
+    title: "Smiley",
+    message: {
+        html: `<p>Do you believe in god?</p>`
     },
     onClose: () => {
         setSmileyMood(SmileyMood.WEIRD);
@@ -169,6 +186,7 @@ const q1 = new Popup({
     buttons: [
         {
             label: "yes", onClick: () => {
+                queueNext(god2); 
                 setSmileyMood(SmileyMood.SWAG);
                 secElapsed = 0;
                 currentDialogue++;
@@ -186,9 +204,70 @@ const q1 = new Popup({
     ],
     y: "55%",
 });
-dialogueArr.push(q1);
 
-const q2 = new Popup({
+const god2 = new Popup({
+    title: "Smiley",
+    message: {
+        html: `<p>Do you believe that you have acted righteously during your time on this earth?</p>`
+    },
+    onClose: () => {
+        setSmileyMood(SmileyMood.WEIRD);
+        dismissedPop.show();
+    },
+    buttons: [
+        {
+            label: "yes", onClick: () => {
+                setSmileyMood(SmileyMood.SWAG);
+                secElapsed = 0;
+                currentDialogue++;
+                answers.righteous = "yes";
+            }
+        },
+        {
+            label: "no", onClick: () => {
+                queueNext(god3); 
+                setSmileyMood(SmileyMood.SWAG);
+                secElapsed = 0;
+                currentDialogue++;
+                answers.righteous = "no";
+            }
+        },
+    ],
+    y: "55%",
+});
+
+const god3 = new Popup({
+    title: "Smiley",
+    message: {
+        html: `<p>Do you belive that god is justfied in wiping your soul like the stain it is on his kingdom?</p>`
+    },
+    onClose: () => {
+        setSmileyMood(SmileyMood.WEIRD);
+        dismissedPop.show();
+    },
+    buttons: [
+        {
+            label: "yes", onClick: () => {
+                setSmileyMood(SmileyMood.SWAG);
+                secElapsed = 0;
+                currentDialogue++;
+                answers.justified = "yes";
+            }
+        },
+        {
+            label: "no", onClick: () => {
+                setSmileyMood(SmileyMood.SWAG);
+                secElapsed = 0;
+                currentDialogue++;
+                answers.justified = "no";
+            }
+        },
+    ],
+    y: "55%",
+});
+
+
+const harm1 = new Popup({
     title: "Smiley",
     message: {
         html: `<p>Have you ever inflicted serious harm onto someone?</p>`
@@ -200,6 +279,7 @@ const q2 = new Popup({
     buttons: [
         {
             label: "yes", onClick: () => {
+                queueNext(harm2); 
                 setSmileyMood(SmileyMood.SWAG);
                 secElapsed = 0;
                 currentDialogue++;
@@ -217,7 +297,45 @@ const q2 = new Popup({
     ],
     y: "55%",
 });
-dialogueArr.push(q2);
+
+const harm2 = new Popup({
+    title: "Smiley",
+    message: {
+        html: `<p>God will enact what is just.</p>`
+    },
+    onClose: () => {
+        setSmileyMood(SmileyMood.WEIRD);
+        dismissedPop.show();
+    },
+    buttons: [
+        {
+            label: "yes", onClick: () => {
+                setSmileyMood(SmileyMood.SWAG);
+                secElapsed = 0;
+                currentDialogue++;
+            }
+        },
+        {
+            label: "no", onClick: () => {
+                setSmileyMood(SmileyMood.SWAG);
+                secElapsed = 0;
+                currentDialogue++;
+            }
+        },
+    ],
+    y: "55%",
+});
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -228,6 +346,26 @@ dialogueArr.push(q2);
 
 
 
-
-
 currentDialogue = 6
+
+
+
+//DIALOGUE POPUPS
+dialogueArr.push(pop1);
+dialogueArr.push(pop2);
+dialogueArr.push(pop3);
+dialogueArr.push(pop4);
+dialogueArr.push(pop5);
+dialogueArr.push(pop6);
+
+//questions start
+dialogueArr.push(god1); //belive in god?
+//to be queued
+// dialogueArr.push(god2);
+// dialogueArr.push(god3);
+
+//harm onto someone?
+dialogueArr.push(harm1);
+
+//end
+dialogueArr.push(endPop);

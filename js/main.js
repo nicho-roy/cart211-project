@@ -15,6 +15,9 @@ const SmileyMood = Object.freeze({
     CONTENT: "../../images/smiley-content.png",
     NEUTRAL: "../../images/smiley-neutral.png",
     WEIRD: "../../images/smiley-weird.png",
+    SWAG: "../../images/smiley-swag.png",
+    SWAG2: "../../images/smiley-swag2.png",
+    SWAG_SPEAK: "../../images/smiley-swag-speak.png",
 });
 let smileyMood = SmileyMood.HAPPY;
 

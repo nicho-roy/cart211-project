@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang='en'>
+
+<head>
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Survey 4</title>
+    <link rel='stylesheet' href='../../css/style.css'>
+    <link rel='stylesheet' href='../../css/survey-alt.css'>
+    <link rel='stylesheet' href='../../css/popup.css'>
+    <script src="../../js/path.js" defer></script>
+    <script src="../../js/state.js" defer></script>
+    <script src="../../js/Popup.js" defer></script>
+    <script src="../../js/main.js" defer></script>
+    <script src="../../js/survey5.js" defer></script>
+
+
+</head>
+
+<body>
+    <div class="nav-bar">
+        <a href="../../index.html">Home</a> |
+        <a href="#">About</a> |
+        <a href="#">Guestbook</a> |
+        <a href="#">Links</a>
+    </div>
+
+
+    <div class="main-container">
+
+        <div class="main-content">
+
+            <img id="smiley" class="smiley" src="../../images/smiley-happy.gif" alt="smiley" title="I'm smiley, your virtual companion :)">
+
+
+
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <hr>
+        &copy; 1999 Survey Co. All rights reserved. | <a href="#">Privacy</a> | <a href="#">Webmaster</a>
+    </div>
+
+
+
+
+
+</body>
+
+
+<script>
+    //submit button, checks of all fields are filled
+    document.getElementById("submitBtn").addEventListener("click", e => {
+        const form = document.getElementById("surveyForm");
+        if (!form.reportValidity()) {
+            finishSurveyPopup.show();
+            setSmileyMood(SmileyMood.NEUTRAL);
+            return;
+        }
+        e.preventDefault(); //otherwise form thinks its a submit button, which reloads th epage
+        saveAnswersToSession();
+        // location.href = PATH.survey5;
+        executePopupSequence();
+    });
+</script>
+
+
+</html>

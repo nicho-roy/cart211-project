@@ -7,5 +7,6 @@ const PATH = {
     survey2: BASE + "pages/survey2",
     survey3: BASE + "pages/survey3",
     survey4: BASE + "pages/survey4",
+    survey5: BASE + "pages/survey5",
 
 }

@@ -370,4 +370,3 @@ dialogueArr.push(harm1);
 //end
 dialogueArr.push(endPop);
 
-//terms and conditions, guestbook and comments, about company

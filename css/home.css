@@ -1,0 +1,66 @@
+/* MAIN-CONTAINER ELEMETNS */
+.main-container button {
+    background-color: var(--panelGrey);
+    border: 2px outset #ffffff;
+    padding: 4px 12px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.main-container button:active {
+    border-style: inset;
+}
+
+.main-container input[type="text"] {
+    border: 2px inset #c0c0c0;
+    font-family: "Courier New", Courier, monospace;
+    padding: 2px;
+}
+
+.main-container h1 {
+    font-size: 32px;
+    text-align: center;
+    color: var(--primaryBlue);
+    margin: 10px 0;
+}
+
+.main-container h2 {
+    font-size: 24px;
+    color: #000080;
+    border-bottom: 2px solid #000080;
+    margin-top: 20px;
+}
+
+.main-container h3 {
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.main-container p {
+    margin: 10px 0;
+}
+
+.main-container a {
+    color: #0000ee;
+    text-decoration: underline;
+}
+
+.main-container a:visited {
+    color: #551a8b;
+}
+
+.main-container a:hover {
+    color: #ff0000;
+}
+
+.main-container hr {
+    border: none;
+    border-top: 2px groove #808080;
+    margin: 16px 0;
+}
+
+.main-container mark {
+    background-color: #ffff00;
+    color: #ff0000;
+    font-weight: bold;
+}

@@ -27,7 +27,30 @@ async function smileySpeak(popup) {
     if (smileyMood == SmileyMood.SWAG2) setSmileyMood(SmileyMood.SWAG_SPEAK);
 }
 
-//popup dialogue
+
+
+
+//GENERAL POPUPS
+const dismissedPop = new Popup({
+    title: "Smiley",
+    message: {
+        html: `<p>Answer the question</p>`
+    },
+    onClose: () => {
+        setSmileyMood(SmileyMood.SWAG);
+        secElapsed = 0;
+    },
+    buttons: [
+        { label: "okay", dismiss: true },
+    ],
+    y: "55%",
+});
+
+
+
+
+
+//DIALOGUE POPUPS
 const pop1 = new Popup({
     title: "Smiley",
     message: {
@@ -135,17 +158,66 @@ const q1 = new Popup({
         html: `<p>Do you believe in god</p>`
     },
     onClose: () => {
-        setSmileyMood(SmileyMood.SWAG);
-        secElapsed = 0;
-        currentDialogue++;
-        console.log("dismissed");
+        setSmileyMood(SmileyMood.WEIRD);
+        dismissedPop.show();
     },
     buttons: [
-        { label: "yes", dismiss: true, onClick: () => { console.log("yes"); } },
-        { label: "no", dismiss: true, onClick: () => { console.log("no"); } },
+        { label: "yes", onClick: () => {
+            console.log("yes"); 
+            setSmileyMood(SmileyMood.SWAG);
+            secElapsed = 0;
+            currentDialogue++;
+        }},
+        { label: "no", onClick: () => {
+            console.log("no"); 
+            setSmileyMood(SmileyMood.SWAG);
+            secElapsed = 0;
+            currentDialogue++;
+        }},
     ],
     y: "55%",
 });
 dialogueArr.push(q1);
+
+const q2 = new Popup({
+    title: "Smiley",
+    message: {
+        html: `<p>Do you believe in god</p>`
+    },
+    onClose: () => {
+        setSmileyMood(SmileyMood.WEIRD);
+        dismissedPop.show();
+    },
+    buttons: [
+        {
+            label: "yes", onClick: () => {
+                console.log("yes");
+                setSmileyMood(SmileyMood.SWAG);
+                secElapsed = 0;
+                currentDialogue++;
+            }
+        },
+        {
+            label: "no", onClick: () => {
+                console.log("no");
+                setSmileyMood(SmileyMood.SWAG);
+                secElapsed = 0;
+                currentDialogue++;
+            }
+        },
+    ],
+    y: "55%",
+});
+dialogueArr.push(q2);
+
+
+
+
+
+
+
+
+
+
 
 currentDialogue = 6

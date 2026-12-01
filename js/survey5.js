@@ -110,7 +110,7 @@ const pop3 = new Popup({
 const pop4 = new Popup({
     title: "Smiley",
     message: {
-        html: `<p>You seem to be getting bored of the same old interfaces.</p>`
+        html: `<p>You're probably getting bored of the same old interfaces.</p>`
     },
     onClose: () => {
         setSmileyMood(SmileyMood.SWAG);

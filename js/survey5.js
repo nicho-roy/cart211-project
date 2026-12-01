@@ -127,7 +127,7 @@ const pop4 = new Popup({
 const pop5 = new Popup({
     title: "Smiley",
     message: {
-        html: `<p>I figured this is something more your speed.</p>`
+        html: `<p>I figured this is something more your speed,</p>`
     },
     onClose: () => {
         setSmileyMood(SmileyMood.SWAG);

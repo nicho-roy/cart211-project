@@ -1,6 +1,8 @@
 // import { saveState, loadState } from "./state.js"
 // import { PATH } from "./path.js"
 
+// sessionStorage.clear();
+
 
 //Tracked variables (not in session)
 let state = loadState();
@@ -39,8 +41,6 @@ setInterval(() => {
 document.addEventListener("mousemove",() => {
     
 });
-
-
 
 
 

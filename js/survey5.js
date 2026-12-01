@@ -159,7 +159,7 @@ const pop6 = new Popup({
 const endPop = new Popup({
     title: "Smiley",
     message: {
-        html: `<p>PLACEHOLDER</p>`
+        html: `<p>It's thanks to you, valued user, that The Dolus Foundation can help humanity prosper.</p>`
     },
     onClose: () => {
         location.href = PATH.results;
@@ -288,6 +288,7 @@ const harm1 = new Popup({
         },
         {
             label: "no", onClick: () => {
+                queueNext(harm3); 
                 setSmileyMood(SmileyMood.SWAG);
                 secElapsed = 0;
                 currentDialogue++;
@@ -326,6 +327,226 @@ const harm2 = new Popup({
     y: "55%",
 });
 
+const harm3 = new Popup({
+    title: "Smiley",
+    message: {
+        html: `<p>Have you ever wished harm upon someone else?</p>`
+    },
+    onClose: () => {
+        setSmileyMood(SmileyMood.WEIRD);
+        dismissedPop.show();
+    },
+    buttons: [
+        {
+            label: "yes", onClick: () => {
+                setSmileyMood(SmileyMood.SWAG);
+                secElapsed = 0;
+                currentDialogue++;
+            }
+        },
+        {
+            label: "no", onClick: () => {
+                queueNext(harm4); 
+                setSmileyMood(SmileyMood.NEUTRAL);
+                secElapsed = 0;
+                currentDialogue++;
+            }
+        },
+    ],
+    y: "55%",
+});
+
+const harm4 = new Popup({
+    title: "Smiley",
+    message: {
+        html: `<p>Quit the performance.</p>`
+    },
+    onClose: () => {
+        setSmileyMood(SmileyMood.WEIRD);
+        dismissedPop.show();
+    },
+    buttons: [
+        {
+            label: "okay", onClick: () => {
+                setSmileyMood(SmileyMood.SWAG);
+                secElapsed = 0;
+                currentDialogue++;
+            }
+        },
+    ],
+    y: "55%",
+});
+
+
+const safe0 = new Popup({
+    title: "Smiley",
+    message: {
+        html: `<p>Are you alone right now?</p>`
+    },
+    onClose: () => {
+        setSmileyMood(SmileyMood.WEIRD);
+        dismissedPop.show();
+    },
+    buttons: [
+        {
+            label: "yes", onClick: () => {
+                setSmileyMood(SmileyMood.SWAG);
+                secElapsed = 0;
+                currentDialogue++;
+            }
+        },
+        {
+            label: "no", onClick: () => {
+                setSmileyMood(SmileyMood.SWAG);
+                secElapsed = 0;
+                currentDialogue++;
+            }
+        },
+    ],
+    y: "55%",
+});
+
+const safe1 = new Popup({
+    title: "Smiley",
+    message: {
+        html: `<p>Do you feel safe at this given moment?</p>`
+    },
+    onClose: () => {
+        setSmileyMood(SmileyMood.WEIRD);
+        dismissedPop.show();
+    },
+    buttons: [
+        {
+            label: "yes", onClick: () => {
+                setSmileyMood(SmileyMood.SWAG);
+                secElapsed = 0;
+                currentDialogue++;
+            }
+        },
+        {
+            label: "no", onClick: () => {
+                setSmileyMood(SmileyMood.SWAG);
+                secElapsed = 0;
+                currentDialogue++;
+            }
+        },
+    ],
+    y: "55%",
+});
+
+const safe2 = new Popup({
+    title: "Smiley",
+    message: {
+        html: `<p>Would anyone notice if you stopped responding?</p>`
+    },
+    onClose: () => {
+        setSmileyMood(SmileyMood.WEIRD);
+        dismissedPop.show();
+    },
+    buttons: [
+        {
+            label: "yes", onClick: () => {
+                setSmileyMood(SmileyMood.SWAG);
+                secElapsed = 0;
+                currentDialogue++;
+            }
+        },
+        {
+            label: "no", onClick: () => {
+                setSmileyMood(SmileyMood.SWAG);
+                secElapsed = 0;
+                currentDialogue++;
+            }
+        },
+    ],
+    y: "55%",
+});
+
+
+const safe3 = new Popup({
+    title: "Smiley",
+    message: {
+        html: `<p>Do you fear for the safety of your loved ones?</p>`
+    },
+    onClose: () => {
+        setSmileyMood(SmileyMood.WEIRD);
+        dismissedPop.show();
+    },
+    buttons: [
+        {
+            label: "yes", onClick: () => {
+                setSmileyMood(SmileyMood.SWAG);
+                secElapsed = 0;
+                currentDialogue++;
+            }
+        },
+        {
+            label: "no", onClick: () => {
+                setSmileyMood(SmileyMood.SWAG);
+                secElapsed = 0;
+                currentDialogue++;
+            }
+        },
+    ],
+    y: "55%",
+});
+
+const safe4 = new Popup({
+    title: "Smiley",
+    message: {
+        html: `<p>Are you aware that you overlooked the terms?</p>`
+    },
+    onClose: () => {
+        setSmileyMood(SmileyMood.WEIRD);
+        dismissedPop.show();
+    },
+    buttons: [
+        {
+            label: "yes", onClick: () => {
+                setSmileyMood(SmileyMood.SWAG);
+                secElapsed = 0;
+                currentDialogue++;
+            }
+        },
+        {
+            label: "no", onClick: () => {
+                setSmileyMood(SmileyMood.SWAG);
+                secElapsed = 0;
+                currentDialogue++;
+            }
+        },
+    ],
+    y: "55%",
+});
+
+const safe5 = new Popup({
+    title: "Smiley",
+    message: {
+        html: `<p>Do you consent to the retrieval of you personal information?</p>`
+    },
+    onClose: () => {
+        setSmileyMood(SmileyMood.WEIRD);
+        dismissedPop.show();
+    },
+    buttons: [
+        {
+            label: "yes", onClick: () => {
+                setSmileyMood(SmileyMood.SWAG);
+                secElapsed = 0;
+                currentDialogue++;
+            }
+        },
+        {
+            label: "yes", onClick: () => {
+                setSmileyMood(SmileyMood.SWAG);
+                secElapsed = 0;
+                currentDialogue++;
+            }
+        },
+    ],
+    y: "55%",
+});
+
 
 
 
@@ -346,7 +567,7 @@ const harm2 = new Popup({
 
 
 
-// currentDialogue = 8
+// currentDialogue = 6
 
 
 
@@ -366,6 +587,17 @@ dialogueArr.push(god1); //belive in god?
 
 //harm onto someone?
 dialogueArr.push(harm1);
+
+//safety
+dialogueArr.push(safe0);
+dialogueArr.push(safe1);
+dialogueArr.push(safe2);
+dialogueArr.push(safe3);
+dialogueArr.push(safe4);
+dialogueArr.push(safe5);
+
+
+
 
 //end
 dialogueArr.push(endPop);

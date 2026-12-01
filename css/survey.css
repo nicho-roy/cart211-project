@@ -32,7 +32,8 @@
 
 .main-container {
     /* background-color: var(--panelGrey); */
-    height: 100%;
+    height: auto;
+    min-height: 100%;
     display: flex;
     justify-content: center;
     gap: 12px;

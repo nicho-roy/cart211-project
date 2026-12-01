@@ -16,11 +16,11 @@ const adPopup = new Popup({
 const stayPop = new Popup({
     title: "Listen user!",
     message: { html: `<p>We would <b>really</b> appreciate if you'd focus on the survey.</p>
-        <p>It's due to people like <b>you</b>, dear user, that we can do what we do best!</p>` },
-    onClose: () => {  },
+        <p>It's due to the efforts of people like <b>you</b>, dear user, that we can help humanity prosper</p>` },
+    onClose: () => { setSmileyMood(SmileyMood.HAPPY)  },
     buttons: [
-        { label: "close", dismiss: true },
-        { label: "ignore", onClick: () => { weirdPopup.show(), setSmileyMood(SmileyMood.WEIRD) }} //!TODO make path to bebenfactors
+        { label: "ignore", onClick: () => { weirdPopup.show(), setSmileyMood(SmileyMood.WEIRD) }},
+        { label: "okay", dismiss: true },
     ],
 });
 const weirdPopup = new Popup({

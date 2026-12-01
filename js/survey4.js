@@ -105,7 +105,7 @@ const eyePopup = new Popup({
 const nextPopup = new Popup({
     title: "",
     message: {
-        html: `<p>Do you feel it yet?</p>`
+        html: `<p>How about now?</p>`
     },
     onClose: () => location.href = PATH.survey5,
     buttons: [

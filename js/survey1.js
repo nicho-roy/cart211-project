@@ -39,7 +39,7 @@ const finishSurveyPopup = new Popup({
 
 //timer loop
 setInterval(() => {
-    if (secElapsed == 10) {
+    if (secElapsed == 5) {
         adPopup.show();
     }
 

@@ -3,24 +3,24 @@ document.getElementById("name-title").textContent = `Tell us more ${state.answer
 
 const adPopup = new Popup({
     title: "Advert",
-    message: { html: `<img src="../../images/virus.gif" alt="advert">` },
-    onClose: () => { benefactorsPopup.show(); setSmileyMood(SmileyMood.NEUTRAL) },
+    message: { html: `<img src="../../images/congrats.png" alt="advert">` },
+    onClose: () => {  },
     buttons: [
         { label: "close", dismiss: true },
-        { label: "Visit", onClick: () => { location.href = PATH.home } } //!TODO make path to bebenfactors
+        { label: "claim", onClick: () => { stayPop.show(); setSmileyMood(SmileyMood.NEUTRAL) } }
     ],
-    x: "15%",
+    x: "30%",
     y: "15%",
 });
 //TODON CONTRADICTS WITH STAY ON TRACK
-const benefactorsPopup = new Popup({
+const stayPop = new Popup({
     title: "Listen user!",
-    message: { html: `<p>We would <b>really</b> appreciate if you'd check out our benefactors.</p>
-        <p>It's due to them and people like <b>you</b>, dear user, that we can do what we do best!</p>` },
-    onClose: () => { weirdPopup.show(), setSmileyMood(SmileyMood.WEIRD) },
+    message: { html: `<p>We would <b>really</b> appreciate if you'd focus on the survey.</p>
+        <p>It's due to people like <b>you</b>, dear user, that we can do what we do best!</p>` },
+    onClose: () => {  },
     buttons: [
         { label: "close", dismiss: true },
-        { label: "Visit", onClick: () => { location.href = PATH.home } } //!TODO make path to bebenfactors
+        { label: "ignore", onClick: () => { weirdPopup.show(), setSmileyMood(SmileyMood.WEIRD) }} //!TODO make path to bebenfactors
     ],
 });
 const weirdPopup = new Popup({

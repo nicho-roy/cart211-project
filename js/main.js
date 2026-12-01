@@ -10,6 +10,8 @@ console.log("state:",state);
 let secElapsed = 0; //sec
 let lastMouseX = null;
 let lastMouseY = null;
+let idleSec = 0;
+const IDLE_AFTER = 3;
 
 const SmileyMood = Object.freeze({
     HAPPY: "../../images/smiley-happy.gif",
@@ -31,16 +33,34 @@ if (state.answers.color) {
 //timer loop
 setInterval(() => {
     secElapsed++;
+    idleSec++;
 
+    if (idleSec >= IDLE_AFTER && !document.hidden) {
+        state.totalTimeIdle++;
+    }
 
 }, 1000);
 
+//resets idle time when user is active
+function userActive() {
+    idleSec = 0;
+}
 
 
 //ADD EVENT LISTENERS
-document.addEventListener("mousemove",() => {
-    
+document.addEventListener("mousemove", e => {
+    if (lastMouseX !== null) {
+        const dx = e.clientX - lastMouseX;
+        const dy = e.clientY - lastMouseY;
+        state.mouseDistance += Math.round(Math.hypot(dx, dy));  // pixels travelled
+    }
+    lastMouseX = e.clientX;
+    lastMouseY = e.clientY;
+    userActive();
 });
+document.addEventListener("keydown", userActive);
+document.addEventListener("click", userActive);
+document.addEventListener("scroll", userActive);
 
 
 
@@ -71,9 +91,5 @@ function getAnswers() {
 }
 
 
-
-
-
-
-
-// window.addEventListener("pagehide", () => { saveAnswersToState() }); 
+//saves when leaving the page
+window.addEventListener("pagehide", () => saveState(state));

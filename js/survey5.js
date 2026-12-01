@@ -162,6 +162,8 @@ const endPop = new Popup({
         html: `<p>It's thanks to you, valued user, that The Dolus Foundation can help humanity prosper.</p>`
     },
     onClose: () => {
+        state.answers = { ...state.answers, ...answers };
+        saveState(state);
         location.href = PATH.results;
     },
     buttons: [

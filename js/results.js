@@ -33,12 +33,18 @@ async function showResults() {
     await type("color: " + answers.color, 15);
 
     await type("> show user_meta", 60);
-    await type("typing speed: " + state.wordsPerMin + " wpm", 15);
-    await type("timezone:     " + Intl.DateTimeFormat().resolvedOptions().timeZone, 15);
-    await type("screen dim:   " + screen.width + "x" + screen.height);
-    await type("language:     " + navigator.language, 15);
-    await type("local time:   " + new Date().toLocaleTimeString(), 15);
-    await type("time on site: " + Math.round((Date.now() - state.surveyStart) / 1000) + " seconds", 15);
+    await type("typing speed:    " + state.wordsPerMin + " wpm", 15);
+    await type("timezone:        " + Intl.DateTimeFormat().resolvedOptions().timeZone, 15);
+    await type("screen dimen:    " + screen.width + "x" + screen.height, 15);
+    await type("language:        " + navigator.language, 15);
+    await type("local time:      " + new Date().toLocaleTimeString(), 15);
+    const onSite = Math.round((Date.now() - state.surveyStart) / 1000);
+    await type("time on site:    " + onSite + " seconds", 15);
+    await type("idle time:       " + state.totalTimeIdle + " seconds", 15);
+    await type("mouse travelled: " + state.mouseDistance + " pixels", 15);
+    await type("hesitation:      " + Math.round(state.totalTimeIdle / onSite * 100) + "%", 15);
+    await type("religious:       " + answers.god, 15);
+    await type("possible threat: " + answers.harmOther, 15);
 
     if (answers.watched) {
         await type("> show quotes", 60);

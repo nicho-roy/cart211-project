@@ -44,7 +44,7 @@ async function showResults() {
     await type("mouse travelled: " + state.mouseDistance + " pixels", 15);
     await type("hesitation:      " + Math.round(state.totalTimeIdle / onSite * 100) + "%", 15);
     await type("religious:       " + answers.god, 15);
-    await type("possible threat: " + answers.harmOther, 15);
+    await type("possible threat: " + answers.otherHarm, 15);
 
     if (answers.watched) {
         await type("> show quotes", 60);
@@ -57,7 +57,7 @@ async function showResults() {
     await type(".....", 240);
     await type("Uploading Complete.", 15);
     await type("None of this required your permission.", 15, "red");
-    await type("All of it was agreed to in terms.", 15, "red");
+    await type("All of it was agreed to in the terms.", 15, "red");
 
     //leave cursor blinking
     const last = document.createElement("p");

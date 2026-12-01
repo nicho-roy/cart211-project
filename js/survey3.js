@@ -10,7 +10,7 @@ wordPicker(document.getElementById("wordGame"), words, scores => {
 });
 
 
-
+//TODON MAKE COMPLETE
 
 
 function wordPicker(container, words, onFinish) {

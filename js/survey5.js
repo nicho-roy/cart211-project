@@ -346,7 +346,7 @@ const harm2 = new Popup({
 
 
 
-currentDialogue = 8
+// currentDialogue = 8
 
 
 
